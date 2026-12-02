@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/banner.svg" alt="Media KPI Calculator — ROAS, CPA and break-even in one click." width="100%"></p>
+
 # Media KPI Calculator
 
 A static, responsive calculator for paid media buyers. Enter campaign numbers and it computes CTR, CPC, CPM, CPA,
