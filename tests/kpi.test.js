@@ -106,4 +106,11 @@ describe('round', () => {
     assert.equal(round(1.005, 2), 1.01);
     assert.equal(round(7.9, 0), 8);
   });
+
+  test('rounds a loss the same way as a gain', () => {
+    assert.equal(round(-1.005, 2), -1.01);
+    assert.equal(round(-0.125, 2), -0.13);
+    assert.equal(round(-2.5, 0), -3);
+    assert.equal(round(0, 2), 0);
+  });
 });
