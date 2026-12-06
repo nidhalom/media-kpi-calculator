@@ -106,10 +106,15 @@ export function budgetFromFunnel({ targetPurchases, conversionRatePct, cpc: cost
   return { clicksNeeded, budget: clicksNeeded * costPerClick };
 }
 
-/** Round to a fixed number of decimals for display. */
+/**
+ * Round to a fixed number of decimals for display, halves away from zero.
+ * Math.round sends -2.5 to -2, so a loss would round differently from the same gain;
+ * rounding the absolute value keeps -1.005 and 1.005 symmetric.
+ */
 export function round(value, decimals = 2) {
   const factor = 10 ** decimals;
-  return Math.round((value + Number.EPSILON) * factor) / factor;
+  const rounded = Math.round((Math.abs(value) + Number.EPSILON) * factor) / factor;
+  return value < 0 ? -rounded : rounded;
 }
 
 /**
